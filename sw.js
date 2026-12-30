@@ -1,5 +1,5 @@
 // Offline-Betrieb. Bei jeder Änderung an der App VERSION erhöhen, sonst sehen Handys die neue Fassung nicht.
-const VERSION = '1';
+const VERSION = '2';
 const CACHE = `daily-win-v${VERSION}`;
 const FILES = ['./', 'index.html', 'style.css', 'manifest.webmanifest', 'js/app.js', 'js/logic.js', 'js/db.js', 'js/backup.js', 'js/icons.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png'];

@@ -152,13 +152,13 @@ function ring(k) {
   const got = st.wins.get(k) || [], n = got.length;
   const pt = (r, deg) => { const a = (deg * Math.PI) / 180; return `${(150 + r * Math.cos(a)).toFixed(2)} ${(150 + r * Math.sin(a)).toFixed(2)}`; };
   const seg = (a) => {
-    const [name, ic, col, mid] = AREA[a], [x, y] = pt(a === 'social' ? 107 : 111, mid).split(' ').map(Number);
+    const [name, ic, col, mid] = AREA[a], [x, y] = pt(94, mid).split(' ').map(Number);
     // Außen und innen gleich breite Lücke zwischen den Feldern
-    const o = 60 - 1.6, i = 60 - 3.4;
-    const d = `M${pt(146, mid - o)}A146 146 0 0 1 ${pt(146, mid + o)}L${pt(68, mid + i)}A68 68 0 0 0 ${pt(68, mid - i)}Z`;
-    return `<g class="wseg c-${col}" role="button" tabindex="0" aria-pressed="${got.includes(a)}" aria-label="${name} Win" data-a="win" data-v="${a}" data-k="${k}" data-f="w${a}"><path d="${d}"/><g transform="translate(${x - 17} ${y - 27})">${icon(ic, 'wi').replace('<svg', '<svg width="34" height="34"')}</g><text x="${x}" y="${y + 25}">${name}</text></g>`;
+    const o = 60 - 1.6, i = 60 - 6.9;
+    const d = `M${pt(146, mid - o)}A146 146 0 0 1 ${pt(146, mid + o)}L${pt(34, mid + i)}A34 34 0 0 0 ${pt(34, mid - i)}Z`;
+    return `<g class="wseg c-${col}" role="button" tabindex="0" aria-pressed="${got.includes(a)}" aria-label="${name} Win" data-a="win" data-v="${a}" data-k="${k}" data-f="w${a}"><path d="${d}"/><g transform="translate(${x - 25} ${y - 34})">${icon(ic, 'wi').replace('<svg', '<svg width="50" height="50"')}</g><text x="${x}" y="${y + 34}">${name}</text></g>`;
   };
-  return `<div class="ring${st.party ? ' party' : ''}"><svg viewBox="0 0 300 300" role="group" aria-label="Wins für ${long(k)}">${L.AREAS.map(seg).join('')}</svg><div class="mid" role="status">${n === 3 ? icon('trophy') : ''}<strong>${n}/3</strong></div></div>`;
+  return `<div class="ring${st.party ? ' party' : ''}"><svg viewBox="0 0 300 300" role="group" aria-label="Wins für ${long(k)}">${L.AREAS.map(seg).join('')}</svg><div class="mid" role="status">${n === 3 ? `${icon('trophy')}<span class="vh">Alle 3 Wins</span>` : `<strong>${n}/3</strong>`}</div></div>`;
 }
 
 function pageWin() {

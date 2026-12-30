@@ -68,18 +68,19 @@ h2 { font-size: 17px; font-weight: 600 }
 .yr { display: grid; grid-template-columns: 28px 1fr 40px; align-items: center; gap: 4px; font-size: 11px; color: var(--mut) } .yr b { text-align: right; font-weight: 500 }
 .yc { display: grid; grid-template-columns: repeat(31, 1fr); gap: 1px } .yc i { height: 15px; border-radius: 2px }
 
-.l-0 { --l: #e25a4e } .l-1 { --l: #ec9140 } .l-2 { --l: #dcc843 } .l-3 { --l: #3dbb6c }
+.l-0 { --l: #515d66; --t: var(--ink) } .l-1 { --l: #22613c; --t: var(--ink) } .l-2 { --l: #2f9e5e } .l-3 { --l: #6be8a2 }
 .wtop { display: flex; align-items: center; justify-content: space-between; min-height: 56px } .wtop strong { display: block; font-size: 18px } .wtop span { color: var(--mut); font-size: 15px }
 .ring { position: relative; width: min(100%, 330px); margin: 8px auto 22px } .ring > svg { display: block; width: 100%; overflow: visible }
 .wseg { cursor: pointer; outline: none; color: var(--mut); touch-action: manipulation } .wseg path { transition: fill .18s } .wseg > path { fill: var(--card); stroke: var(--line); stroke-width: 1.5 }
-.wseg text { fill: currentColor; font-size: 13.5px; font-weight: 600; text-anchor: middle } .wseg .wi { color: var(--c) }
+.wseg text { fill: currentColor; font-size: 15px; font-weight: 600; text-anchor: middle } .wseg .wi { color: var(--c) }
 .wseg[aria-pressed=true] { color: var(--on) } .wseg[aria-pressed=true] > path { fill: var(--c); stroke: var(--c) } .wseg[aria-pressed=true] .wi { color: var(--on) }
 .wseg:active > path { opacity: .8 } .wseg:focus-visible > path { stroke: var(--ink); stroke-width: 3 }
-.mid { position: absolute; inset: 30%; display: grid; place-content: center; justify-items: center; pointer-events: none } .mid strong { font-size: 32px; line-height: 1.15 } .mid .i { width: 42px; height: 42px; color: #f2c94c } .mid .i + strong { font-size: 20px }
+.mid { position: absolute; inset: 38%; display: grid; place-content: center; justify-items: center; pointer-events: none } .mid strong { font-size: 24px; line-height: 1.1 } .mid .i { width: 42px; height: 42px; color: #f2c94c }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
 .party .mid .i { animation: pop .6s cubic-bezier(.2, 1.6, .4, 1) } .party > svg { animation: beat .45s ease-out }
 @keyframes pop { from { transform: scale(0) rotate(-25deg) } } @keyframes beat { 40% { transform: scale(1.04) } }
-.wday { height: 48px; padding: 0; display: grid; place-items: center; min-width: 0 } .wday > span { width: 38px; height: 40px; border-radius: 11px; display: grid; place-content: center; justify-items: center; gap: 3px; font-size: 14px; font-weight: 600; line-height: 1; background: var(--l, var(--up)); color: var(--on) }
-.wday em { display: flex; gap: 2px } .wday em:empty { display: none } .wday em i { width: 5px; height: 5px; border-radius: 50%; border: 1px solid var(--on) } .wday em .on { background: var(--on) }
+.wday { height: 48px; padding: 0; display: grid; place-items: center; min-width: 0 } .wday > span { width: 38px; height: 40px; border-radius: 11px; display: grid; place-content: center; justify-items: center; gap: 3px; font-size: 14px; font-weight: 600; line-height: 1; background: var(--l, var(--up)); color: var(--t, var(--on)) }
+.wday em { display: flex; gap: 2px } .wday em:empty { display: none } .wday em i { width: 5px; height: 5px; border-radius: 50%; border: 1px solid currentColor } .wday em .on { background: currentColor }
 .l-future > span, .l-before > span, .l-none > span { color: var(--mut); font-weight: 400 } .l-future > span { background: none; opacity: .6 }
 .wday.today > span { box-shadow: 0 0 0 2px var(--mut) } .wday.sel > span { box-shadow: 0 0 0 3px var(--ink) }
 .legend i[class^=l-], .yc i[class^=l-] { background: var(--l, var(--up)) }
