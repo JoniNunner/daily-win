@@ -74,8 +74,36 @@ test('Daily Win: Stufen, Quote und Serie', () => {
   assert.deepEqual(L.winRate(new Map(), 'month', T, T).pct, null);
   assert.deepEqual(L.winStreaks(new Map(), T), { cur: 0, best: 0 });
 });
+test('Sprüche: jede Runde vollständig, nie zweimal hintereinander, Reihenfolge wechselt', () => {
+  const ids = ['1', '2', '3', '4'], out = [];
+  let s = null, k = T;
+  for (let i = 0; i < 400; i++, k = L.addDays(k, 1)) { s = L.pickQuote(s, ids, k); assert.equal(L.pickQuote(s, ids, k), s); out.push(s.id); }
+  const rounds = Array.from({ length: 100 }, (_, i) => out.slice(i * 4, i * 4 + 4));
+  for (const r of rounds) assert.equal(new Set(r).size, 4);
+  for (let i = 1; i < 400; i++) assert.notEqual(out[i], out[i - 1]);
+  assert.ok(new Set(rounds.map(String)).size > 10);
+  assert.equal(L.pickQuote(s, [], k), null);
+  assert.equal(L.pickQuote(L.pickQuote(null, ['a'], T), ['a'], L.addDays(T, 1)).id, 'a');
+  assert.equal(L.pickQuote({ date: T, id: 'x', seen: ['a', 'x'] }, ['a', 'b'], T).id, 'b'); // heutiger Spruch gelöscht
+});
+test('Backup ohne Sprüche (ältere Fassung) bleibt lesbar', () => {
+  assert.deepEqual(L.validateData({ habits: [], entries: [], settings: { accent: 'cyan' } }).settings.quotes, []);
+});
+const G = (o = {}) => ({ id: 'g', title: 'Z', what: 'a', hard: 'b', why: 'c', feel: 'd', fav: true, created: '2026-10-05', doneOn: null, risks: [], reviews: {}, ...o });
+test('Goals: Quartale, Übernahme und Fälligkeit', () => {
+  assert.equal(L.quarterOf('2026-12-30'), '2026-Q4');
+  assert.equal(L.quarterShift('2026-Q4', 1), '2027-Q1');
+  assert.equal(L.quarterShift('2027-Q1', -1), '2026-Q4');
+  const r = (id, q, root = id) => ({ id, root, q, kind: 'wrong', text: 't', action: '' });
+  assert.deepEqual(L.openFromLast(G({ risks: [r('a', '2026-Q3'), r('b', '2026-Q3'), r('c', '2026-Q1'), r('d', '2026-Q4', 'a')] }), '2026-Q4').map((x) => x.id), ['b']);
+  assert.deepEqual(['2027-01-07', '2027-01-08', '2027-01-26', '2027-01-27', '2027-02-24'].map(L.reviewMonth), ['2026-12', null, null, '2027-01', '2027-02']);
+  const h = { ...mk(), goal: 'g' };
+  assert.deepEqual(L.goalDue(G(), [h], T), { quarter: true, month: '2026-12' });
+  assert.deepEqual(L.goalDue(G({ risks: [r('a', '2026-Q4')], reviews: { '2026-12': { a: 'keep' } } }), [h], T), { quarter: false, month: null });
+  assert.equal(L.goalDue(G({ doneOn: T }), [h], T).quarter, false);
+});
 test('Backup: Hin- und Rückweg, falsches Passwort, fremde und manipulierte Daten', async () => {
-  const data = { habits: [mk()], entries: [{ habitId: 'a', date: T, value: 'done' }], wins: [{ date: T, areas: ['mental'] }], settings: { accent: 'blau' } };
+  const data = { goals: [G({ risks: [{ id: 'r', root: 'r', q: '2026-Q4', kind: 'fear', text: 'x', action: 'y' }], reviews: { '2026-12': { a: 'adjust' } } })], habits: [{ goal: 'g', risk: 'r', note: 'genau', ...mk() }], entries: [{ habitId: 'a', date: T, value: 'done' }], wins: [{ date: T, areas: ['mental'] }], settings: { accent: 'blau', quotes: [{ id: 'q1', text: 'Los!' }] } };
   const f = await encrypt(data, 'geheim-äöü');
   assert.ok(!f.includes('habits'));
   assert.deepEqual(await decrypt(f, 'geheim-äöü'), data);

@@ -3,9 +3,9 @@
 .c-cyan { --c: #22c3dd } .c-orange { --c: #f08a3c } .c-violett { --c: #a592f5 } .c-gruen { --c: #45bd72 } .c-pink { --c: #ec76b3 } .c-gelb { --c: #d9ab2b } .c-blau { --c: #6ba0f5 }
 * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent }
 [hidden] { display: none !important }
-html { background: var(--bg); scrollbar-gutter: stable }
+html { overflow-x: clip; background: var(--bg); scrollbar-gutter: stable }
 body { color: var(--ink); font: 16px/1.45 Roboto, system-ui, sans-serif; overscroll-behavior-y: contain }
-main { max-width: 560px; margin: auto; padding: env(safe-area-inset-top) 16px calc(100px + env(safe-area-inset-bottom)) }
+main { min-height: 100dvh; touch-action: pan-y pinch-zoom; max-width: 560px; margin: auto; padding: env(safe-area-inset-top) 16px calc(100px + env(safe-area-inset-bottom)) }
 button, input { font: inherit; color: inherit }
 button { background: none; border: 0; cursor: pointer; touch-action: manipulation }
 a { color: var(--ac); text-decoration: none }
@@ -26,6 +26,8 @@ h2 { font-size: 17px; font-weight: 600 }
 .seg [aria-current], .seg [aria-pressed=true], .seg input:checked + span { background: var(--up); color: var(--ink) }
 .seg.radios label { flex: 1 } .seg.small { margin-top: 12px }
 
+.quote { display: flex; gap: 10px; margin: 0 0 14px; font-size: 15px; line-height: 1.4; overflow-wrap: anywhere; white-space: pre-line } .quote .i { width: 16px; height: 16px; margin-top: 3px; color: var(--ac) }
+.qlist .srow { padding: 4px 0 } .qlist button.sm { text-align: left; padding: 9px 0; min-height: 44px; font-size: 15px; white-space: pre-line } .qlist .ib { color: var(--mut); margin-right: -8px }
 .hero { padding: 22px 0 18px } .date { color: var(--mut); font-size: 15px }
 .sum { font-size: 18px; margin: 2px 0 10px } .sum strong { font-size: 22px }
 .bar { display: block; height: 6px; border-radius: 4px; background: var(--up); overflow: hidden }
@@ -35,6 +37,10 @@ h2 { font-size: 17px; font-weight: 600 }
 .row { display: grid; grid-template-columns: minmax(0, 1fr) repeat(5, 40px); align-items: center; min-height: 64px; border-top: 1px solid var(--line) }
 .row.hd { min-height: 44px; border: 0; position: sticky; top: 0; background: var(--bg); z-index: 1 }
 .dh { text-align: center; font-size: 12px; color: var(--mut); line-height: 1.3 } .dh b { display: block; font-size: 14px; font-weight: 500 } .dh.now { color: var(--ac) }
+.grid .row[data-id] { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none }
+.sorting .row { transition: transform .16s } .sorting .row.drag { transition: none; position: relative; z-index: 1; background: var(--up); border-radius: 14px; border-color: transparent; box-shadow: 0 8px 24px #000a }
+.from-r { animation: from-r .2s ease-out } .from-l { animation: from-l .2s ease-out }
+@keyframes from-r { from { transform: translateX(28%); opacity: 0 } } @keyframes from-l { from { transform: translateX(-28%); opacity: 0 } }
 .who { display: flex; gap: 10px; align-items: center; color: var(--ink); min-width: 0; padding: 8px 6px 8px 0 }
 .nm { min-width: 0; line-height: 1.25 } .nm > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 15px; font-weight: 500; hyphens: auto; overflow-wrap: anywhere }
 .nm small { display: flex; flex-wrap: wrap; column-gap: 6px; font-size: 12px; margin-top: 2px } .fl { display: inline-flex; align-items: center; gap: 2px } .fl .i { width: 13px; height: 13px; color: var(--c) }
@@ -92,7 +98,7 @@ h2 { font-size: 17px; font-weight: 600 }
 .empty { text-align: center; padding: 72px 12px; display: grid; justify-items: center; gap: 12px; color: var(--mut) } .empty h2 { color: var(--ink); font-size: 20px } .empty > .i { width: 44px; height: 44px; color: var(--ac) }
 
 form { display: grid; gap: 22px } fieldset { border: 0; padding: 0; min-width: 0 } legend, .fld > span { font-weight: 600; font-size: 15px; padding: 0; margin-bottom: 8px; display: block }
-.fld input { width: 100%; min-height: 50px; padding: 0 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--card) } .fld input::placeholder { color: #74828b } .fld small { display: block; margin-top: 6px }
+.fld input { width: 100%; min-height: 50px; padding: 0 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--card) } .fld textarea { width: 100%; font: inherit; color: inherit; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); resize: vertical } .fld input::placeholder { color: #74828b } .fld small { display: block; margin-top: 6px }
 label:has(> input[type=radio]), .wds label { position: relative; cursor: pointer }
 .seg input, .wds input, .sw input, .ics input, .opts input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer }
 .wds { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 10px } .wds span { display: grid; place-items: center; min-height: 44px; border-radius: 12px; background: var(--card); color: var(--mut); font-size: 14px } .wds input:checked + span { background: var(--ac); color: var(--on); font-weight: 600 }
@@ -102,9 +108,26 @@ label:has(> input[type=radio]), .wds label { position: relative; cursor: pointer
 .ics { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px } .ics span { display: grid; place-items: center; height: 48px; border-radius: 12px; background: var(--card); color: var(--mut) } .ics input:checked + span { background: var(--ac); color: var(--on) }
 .err { color: var(--bad); font-size: 14px } .err:empty { display: none }
 
+.gl { display: grid; gap: 12px } .gcard { display: flex; align-items: center; background: var(--card); border: 2px solid transparent; border-radius: 20px; padding-right: 8px } .gcard.fav { border-color: var(--ac); background: color-mix(in srgb, var(--ac) 9%, var(--card)) }
+.gmain { flex: 1; min-width: 0; text-align: left; padding: 22px 8px 22px 18px; font-size: 19px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere } .gmain small { display: flex; align-items: center; gap: 5px; margin-top: 6px; font-weight: 400 } .gmain small .i { width: 15px; height: 15px }
+.due, small.due { color: var(--ac) } .star { color: var(--mut) } .star.on { color: #f2c94c } .star.on .i { fill: currentColor }
+.sub { margin: 28px 0 10px } .gl.done .gmain { font-size: 16px; padding-block: 14px; color: var(--mut) }
+.pt + .pt { margin-top: 18px } .pt h3 { font-size: 14px; font-weight: 600; color: var(--ac); margin-bottom: 3px } .pt p { white-space: pre-line; overflow-wrap: anywhere }
+#peek { width: min(520px, calc(100% - 24px)); max-height: calc(100dvh - 48px); padding: 18px } #peek[open] { display: flex; flex-direction: column } #peek p:not(.due) { color: var(--ink); font-size: 16px } #peek .due { margin-bottom: 14px; color: var(--ac); font-size: 14px }
+.ph { display: flex; align-items: flex-start; margin-right: -8px } .ph h2 { flex: 1; font-size: 21px; line-height: 1.3; padding: 7px 0 14px; overflow-wrap: anywhere; min-width: 0 } .pb { overflow-y: auto; margin-bottom: 10px }
+::view-transition-group(goal) { animation-duration: .28s }
+.full #tabs { display: none } .full main { padding-bottom: calc(32px + env(safe-area-inset-bottom)) } .full #toast { bottom: calc(24px + env(safe-area-inset-bottom)) }
+.gpage .top h1 { font-size: 20px; padding: 8px 0; line-height: 1.3 } .gpage .note { margin-top: 14px } .gpage .card > h2 { overflow-wrap: anywhere }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ac); margin-left: 5px; vertical-align: 2px } #tabs a > span { position: relative } #tabs .dot { position: absolute; top: 2px; right: 13px }
+.risk { display: flex; align-items: center; border-top: 1px solid var(--line) } .risk .sm { text-align: left; padding: 12px 0; min-height: 48px } .risk .sm > span { font-weight: 500 } .risk .sm small { font-size: 14px } .risk .ib { color: var(--mut); margin-right: -8px }
+.pick { display: flex; width: 100%; align-items: center; gap: 10px; text-align: left; min-height: 52px; padding: 8px 0; border-top: 1px solid var(--line); color: var(--ink); overflow-wrap: anywhere } .pick span { flex: 1; min-width: 0 } .pick small { display: block } .pick .i { color: var(--ac) }
+.gh + .gh { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 6px } .gh > p { font-size: 15px; white-space: pre-line; overflow-wrap: anywhere; margin-bottom: 10px }
+.rev { display: grid; gap: 6px } .rev button { display: flex; align-items: center; text-align: left; padding: 9px 12px; border-radius: 12px; background: var(--up); border: 2px solid transparent; font-size: 15px; font-weight: 500 } .rev span { flex: 1 } .rev small { display: block; font-weight: 400 } .rev [aria-pressed=true] { border-color: var(--ac) } .rev [aria-pressed=true] .i { color: var(--ac) } .rev button:disabled:not([aria-pressed=true]) { opacity: .45 }
+.note small { display: block }
+
 #tabs { position: fixed; inset: auto 0 0; display: flex; justify-content: center; background: var(--card); border-top: 1px solid var(--line); padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); z-index: 2 }
 #tabs a { flex: 1; max-width: 180px; display: grid; justify-items: center; gap: 3px; font-size: 12px; font-weight: 500; color: var(--mut) } #tabs span { padding: 4px 20px; border-radius: 16px; display: grid }
 #tabs [aria-current] { color: var(--ink) } #tabs [aria-current] span { background: color-mix(in srgb, var(--ac) 22%, transparent); color: var(--ac) }
 #toast { position: fixed; inset: auto 16px calc(92px + env(safe-area-inset-bottom)); max-width: 528px; margin: auto; background: var(--ink); color: #11171b; border-radius: 14px; padding: 13px 16px; font-size: 14px; display: flex; gap: 12px; justify-content: space-between; align-items: center; visibility: hidden; opacity: 0; transition: opacity .15s; z-index: 3 } #toast.on { visibility: visible; opacity: 1 } #toast button { font-weight: 700; min-height: 32px }
-dialog { margin: auto; width: min(420px, calc(100% - 32px)); border: 0; border-radius: 22px; padding: 22px; background: var(--card); color: var(--ink) } dialog::backdrop { background: #000a } dialog form { gap: 14px } dialog p { color: var(--mut); font-size: 15px; overflow-wrap: anywhere } dialog .err { color: var(--bad) } dialog .fld input { background: var(--bg) } dialog .acts { margin-top: 4px }
+dialog { margin: auto; width: min(420px, calc(100% - 32px)); border: 0; border-radius: 22px; padding: 22px; background: var(--card); color: var(--ink) } dialog::backdrop { background: #000a } dialog form { gap: 14px } dialog p { color: var(--mut); font-size: 15px; overflow-wrap: anywhere } dialog .err { color: var(--bad) } dialog .fld input, dialog .fld textarea { background: var(--bg) } dialog .acts { margin-top: 4px }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important } }
